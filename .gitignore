@@ -34,3 +34,9 @@ Thumbs.db
 *.log
 *.db
 *.sqlite3
+
+# Downloaded source documents
+data/raw/
+
+# Generated processing data
+data/processed/
