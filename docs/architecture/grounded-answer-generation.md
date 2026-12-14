@@ -8,6 +8,7 @@ government complaint records, or claim to be an official government service.
 
 ## Components
 
+- `CivicTrackQAService` connects hybrid retrieval to grounded answer generation without coupling the workflow to an HTTP framework.
 - `ContextAssembler` selects a bounded number of retrieved passages and
   builds a response-scoped citation registry.
 - `JSONGenerationProvider` defines a provider-neutral interface.
