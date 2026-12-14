@@ -36,10 +36,15 @@ chunk IDs and source fingerprints are not exposed.
 `CivicTrackQAService`. This keeps API tests independent from model downloads,
 Qdrant files, and Gemini credentials.
 
-The module-level ASGI application starts without a configured QA service.
-The health check and OpenAPI documentation remain accessible, while
-`POST /api/v1/ask` responds with HTTP 503 until runtime composition injects
-the service. Local document/model startup wiring is a separate step.
+The module-level ASGI application starts without loading models by default.
+Set `CIVICTRACK_AUTO_CONFIGURE=true` to build the local QA service during
+FastAPI startup. Runtime composition validates the processed document and
+requires a Qdrant index for the exact same source SHA-256 version before it
+loads the embedding model and Gemini provider. See the
+[runtime composition guide](runtime-composition.md) for the required local
+files, environment variables, and startup command. With automatic
+configuration disabled, health and OpenAPI remain accessible while
+`POST /api/v1/ask` returns HTTP 503.
 
 ## Error handling
 
@@ -59,11 +64,16 @@ Install dependencies:
 pip install -r requirements.txt
 ```
 
-Start the API:
+Start the API without local models for documentation-only inspection:
 
 ```powershell
 python -m uvicorn src.civictrack.api.main:app --reload
 ```
+
+To serve questions, first configure the local processed artifact and matching
+Qdrant index, set `GOOGLE_API_KEY`, and opt into runtime initialization with
+`CIVICTRACK_AUTO_CONFIGURE=true`. Follow the
+[runtime composition guide](runtime-composition.md) for the exact commands.
 
 Interactive API documentation is available at `/docs`; alternate
 documentation is available at `/redoc`.
