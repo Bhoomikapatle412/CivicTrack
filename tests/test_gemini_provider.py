@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 
 from src.civictrack.generation.gemini import GeminiProvider
 from src.civictrack.generation.provider import GenerationProviderError
@@ -87,7 +88,7 @@ class TestGeminiProvider(unittest.TestCase):
             self.provider.generate_json("prompt", {})
 
     def test_missing_api_key_is_reported_without_importing_sdk(self):
-        with unittest.mock.patch.dict(
+        with patch.dict(
             "os.environ",
             {"GOOGLE_API_KEY": "", "GEMINI_API_KEY": ""},
             clear=False,
