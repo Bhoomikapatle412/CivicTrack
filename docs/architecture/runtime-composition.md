@@ -85,5 +85,6 @@ service is configured.
 
 `tests/test_runtime.py` validates environment parsing, artifact version
 selection, source-hash matching, Qdrant index verification, component wiring,
-and cleanup using mocks. These tests do not download models, access Qdrant,
-or call Gemini.
+and cleanup using mocks. `tests/test_runtime_api.py` checks runtime startup,
+shutdown, and the no-auto-configuration mode. These tests do not download
+models, access Qdrant, or call Gemini.
