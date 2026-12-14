@@ -206,8 +206,8 @@ class TestBuildRuntime(unittest.TestCase):
         gemini_class,
         bm25_class,
         hybrid_class,
-        answer_class,
         qa_class,
+        answer_class,
     ):
         document = {
             "document_id": "pilot-manual",
@@ -240,7 +240,12 @@ class TestBuildRuntime(unittest.TestCase):
         )
         hybrid_class.assert_called_once()
         answer_class.assert_called_once_with(gemini_class.return_value)
-        qa_class.assert_called_once()
+        qa_class.assert_called_once_with(
+            retriever=hybrid_class.return_value,
+            answer_generator=answer_class.return_value,
+            top_k=config.top_k,
+            candidate_limit=config.candidate_limit,
+        )
 
     @patch("src.civictrack.api.runtime.QdrantVectorStore")
     @patch("src.civictrack.api.runtime.load_processed_artifact")
