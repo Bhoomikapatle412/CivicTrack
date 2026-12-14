@@ -161,7 +161,7 @@ def load_processed_artifact(config: RuntimeConfig) -> dict[str, Any]:
             config.document_id,
             source_hash,
         )
-    except Exception as exc:
+    except (OSError, ValueError, TypeError, AttributeError, DocumentStorageError) as exc:
         raise RuntimeConfigurationError(
             "The processed NIDAAN artifact could not be validated."
         ) from exc
