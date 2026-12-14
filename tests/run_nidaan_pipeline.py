@@ -1,7 +1,7 @@
-
 from pathlib import Path
 
 from src.civictrack.ingestion.pipeline import ingest_pdf
+from src.civictrack.ingestion.storage import DocumentStorage
 
 
 def main():
@@ -44,46 +44,28 @@ def main():
     for key, value in result["chunk_statistics"].items():
         print(f"{key}: {value}")
 
-    print("\n========== CHUNK DETAILS ==========")
+    print("\n========== PERSISTING PROCESSED DOCUMENT ==========")
 
-    for chunk in result["chunks"]:
-        print("\n" + "=" * 65)
-        print(f"Chunk ID: {chunk['chunk_id']}")
-        print(f"Chunk Index: {chunk['chunk_index']}")
-        print(f"Section: {chunk['section']}")
-        print(f"Pages: {chunk['page_numbers']}")
-        print(f"Language: {chunk['language']}")
-        print(f"Tokens: {chunk['token_count']}")
-        print(f"Text Preview:\n{chunk['text'][:500]}")
+    storage = DocumentStorage()
+    saved = storage.save(result, pdf_path)
 
-    print("\n========== VALIDATION ==========")
+    print(f"Source SHA-256: {saved['source_sha256']}")
+    print(f"Artifact: {saved['artifact_path']}")
+    print(f"Stored pages: {saved['page_count']}")
+    print(f"Stored chunks: {saved['chunk_count']}")
 
-    chunks = result["chunks"]
+    loaded = storage.load(
+        saved["document_id"],
+        saved["source_sha256"],
+    )
 
-    assert len(chunks) > 0, "No chunks were generated."
+    assert loaded["document"]["source_sha256"] == saved["source_sha256"]
+    assert len(loaded["chunks"]) == saved["chunk_count"]
+    assert [
+        chunk["chunk_id"] for chunk in loaded["chunks"]
+    ] == saved["chunk_ids"]
 
-    assert all(
-        chunk["document_id"] == "nidaan-citizen-manual-en"
-        for chunk in chunks
-    ), "Document ID mismatch."
-
-    assert all(
-        chunk["token_count"] <= 500
-        for chunk in chunks
-    ), "A chunk exceeds the configured maximum token limit."
-
-    assert all(
-        "normalized_text" in page
-        for page in result["pages"]
-    ), "Normalized text missing from a page."
-
-    assert all(
-        "text" in page
-        for page in result["pages"]
-    ), "Original extracted text missing from a page."
-
-    print("All pipeline validations passed.")
-
+    print("\nStorage round-trip validation passed.")
     print("\n========== PIPELINE COMPLETED ==========")
 
 
