@@ -18,16 +18,18 @@ Although digital grievance platforms provide complaint registration and tracking
 
 CivicTrack aims to bridge this information-access gap through conversational AI and reliable document retrieval.
 
-## Key Features
+## Implemented So Far
 
-- Bilingual conversational AI (Hindi and English).
-- Retrieval-Augmented Generation (RAG).
-- Municipal department identification.
-- Complaint registration guidance.
-- Complaint preparation assistance.
-- Complaint status and escalation guidance.
-- Verified source citations.
-- Feedback and answer-quality evaluation.
+- Defined the system architecture, RAG workflow, and initial database design.
+- Created an official data-source registry with verification requirements.
+- Implemented PDF text extraction with page-level metadata and language detection.
+- Implemented Hindi/English/mixed-language detection and Unicode text normalization.
+- Implemented structure-aware, token-limited document chunking.
+- Added an integrated PDF ingestion pipeline.
+- Added filesystem persistence for processed JSON artifacts, source SHA-256 fingerprints, and stable persisted chunk IDs.
+- Added unit tests for the ingestion and storage components.
+
+The current knowledge-base implementation covers document ingestion and local processed-artifact storage. Embedding generation, Qdrant indexing, retrieval, answer generation, API services, and the user interface remain future implementation stages.
 
 ## Proposed Technology Stack
 
@@ -41,8 +43,8 @@ CivicTrack aims to bridge this information-access gap through conversational AI 
 | Keyword Retrieval | BM25 |
 | Reranking | Cross-Encoder |
 | Document Processing | PyMuPDF |
-| Database | PostgreSQL |
-| Testing | Pytest |
+| Structured Database | PostgreSQL |
+| Testing | unittest / pytest |
 | Deployment | Docker |
 
 ## Knowledge Sources
@@ -52,27 +54,29 @@ CivicTrack aims to bridge this information-access gap through conversational AI 
 - [Jagdalpur Municipal Corporation](https://bastar.gov.in/en/public-utility/nagar-palik-nigam-jagdalpur/)
 - [Chhattisgarh CM Helpline](https://cmhelpline.cg.gov.in/)
 
+See [the source registry](docs/data-sources/source-registry.md) for source scope, collection status, and verification requirements. Identified sources must not be treated as verified current information until reviewed.
+
 ## Development Roadmap
 
-- [ ] Stage 1: Problem definition and planning.
-- [ ] Stage 2: Repository setup and system architecture.
-- [ ] Stage 3: Data collection and preprocessing.
-- [ ] Stage 4: RAG pipeline development.
-- [ ] Stage 5: Advanced retrieval and intelligence.
-- [ ] Stage 6: Backend development.
+- [x] Stage 1: Problem definition and planning.
+- [x] Stage 2: Repository setup and system architecture.
+- [x] Stage 3: Initial source registry and document ingestion/preprocessing.
+- [ ] Stage 4: Embedding generation and RAG retrieval pipeline.
+- [ ] Stage 5: Advanced retrieval and civic intelligence.
+- [ ] Stage 6: Backend API development.
 - [ ] Stage 7: Frontend development.
 - [ ] Stage 8: Testing and evaluation.
-- [ ] Stage 9: Deployment and documentation.
+- [ ] Stage 9: Deployment and final documentation.
 
-## Disclaimer
+## Important Scope Boundary
 
 CivicTrack is an independent civic information assistant, not an official government application. It does not replace existing government grievance systems.
 
-Complaint registration and live tracking will only be supported through authorized integrations.
+Complaint drafts created by CivicTrack are preparation assistance only. Complaint registration and live complaint tracking will only be supported through authorized integrations.
 
-## Project Status
+## Current Project Status
 
-Currently in initial planning and repository setup.
+The architecture, source registry, PDF ingestion pipeline, and local processed-document storage are implemented. The project is now ready to proceed toward embedding generation and retrieval after the stored artifact schema and source metadata are finalized.
 
 ## Vision
 
