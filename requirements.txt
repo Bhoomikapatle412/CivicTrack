@@ -2,3 +2,6 @@
 PyMuPDF==2.2
 langdetect==1.0.9
 tiktoken==0.14.0
+sentence-transformers==6.3.0
+torch==2.15.0
+qdrant-client==1.20.1

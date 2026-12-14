@@ -40,3 +40,6 @@ data/raw/
 
 # Generated processing data
 data/processed/
+
+# Persistent local vector database
+data/vector_db/
