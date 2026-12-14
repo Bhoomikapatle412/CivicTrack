@@ -33,8 +33,10 @@ CivicTrack aims to bridge this information-access gap through conversational AI 
 - Added a Google Gemini adapter using the Google Gen AI SDK.
 - Added a framework-independent QA service connecting hybrid retrieval to grounded answer generation.
 - Added a versioned FastAPI health and question-answer API with validated request/response schemas and in-process endpoint tests.
+- Added opt-in local runtime composition for the processed document artifact, source-version-matched Qdrant index, multilingual embeddings, BM25, hybrid retrieval, and Gemini answer generation.
+- Added runtime startup/shutdown handling and configuration validation so API tests do not load models or open local databases.
 
-The current implementation covers ingestion, persistence, hybrid retrieval, grounded answer orchestration, and the initial FastAPI API boundary. The ASGI entry point currently starts without a configured QA service; local runtime composition must still connect the processed document artifact, embedding model, Qdrant index, and Gemini provider before the ask endpoint can answer questions. Frontend development, broader source ingestion, and production faithfulness evaluation remain future stages.
+The current implementation covers ingestion, persistence, hybrid retrieval, grounded answer orchestration, the FastAPI API boundary, and opt-in local runtime composition. Runtime wiring has unit tests but still needs verification against the actual local NIDAAN artifact, Qdrant index, and a configured Gemini key. Frontend development, broader source ingestion, and production faithfulness evaluation remain future stages.
 
 ## Proposed Technology Stack
 
@@ -60,7 +62,7 @@ The current implementation covers ingestion, persistence, hybrid retrieval, grou
 - [Jagdalpur Municipal Corporation](https://bastar.gov.in/en/public-utility/nagar-palik-nigam-jagdalpur/)
 - [Chhattisgarh CM Helpline](https://cmhelpline.cg.gov.in/)
 
-See [the source registry](docs/data-sources/source-registry.md) for source scope, collection status, and verification requirements. Identified sources must not be treated as verified current information until reviewed. See [the backend API documentation](docs/architecture/backend-api.md) and [grounded answer generation documentation](docs/architecture/grounded-answer-generation.md) for the current backend interfaces.
+See [the source registry](docs/data-sources/source-registry.md) for source scope, collection status, and verification requirements. Identified sources must not be treated as verified current information until reviewed. See [the backend API documentation](docs/architecture/backend-api.md), [grounded answer generation documentation](docs/architecture/grounded-answer-generation.md), and [runtime composition guide](docs/architecture/runtime-composition.md) for the current backend interfaces.
 
 ## Development Roadmap
 
@@ -82,7 +84,7 @@ Complaint drafts created by CivicTrack are preparation assistance only. Complain
 
 ## Current Project Status
 
-CivicTrack has a local bilingual retrieval foundation combining semantic and keyword search with optional reranking, a grounded answer service, and an injectable FastAPI API boundary. The next priority is local runtime composition so the ASGI application can use the processed NIDAAN artifact, local Qdrant index, embedding model, and configured Gemini provider.
+CivicTrack has a local bilingual retrieval foundation combining semantic and keyword search with optional reranking, a grounded answer service, an injectable FastAPI API boundary, and opt-in local runtime composition. The next priority is verifying the full runtime against the local NIDAAN artifact, Qdrant index, and configured Gemini provider, then building the frontend.
 
 ## Vision
 
