@@ -1,0 +1,80 @@
+[
+  {
+    "id": "water_supply_details_en",
+    "language": "en",
+    "query": "How do I enter the complaint details for a water supply issue and attach a photo?",
+    "relevant_pages": [
+      9
+    ],
+    "evidence": "NIDAAN manual page 9: service, sub-service, description and optional photo."
+  },
+  {
+    "id": "water_supply_details_hi",
+    "language": "hi",
+    "query": "पानी की समस्या की शिकायत दर्ज करते समय विवरण और फोटो कैसे जोड़ें?",
+    "relevant_pages": [
+      9
+    ],
+    "evidence": "NIDAAN manual page 9: complaint description and optional photo upload."
+  },
+  {
+    "id": "guest_tracking_en",
+    "language": "en",
+    "query": "How can I track a complaint as a guest user using my docket number or mobile number?",
+    "relevant_pages": [
+      11,
+      12
+    ],
+    "evidence": "NIDAAN manual pages 11–12: guest complaint tracking."
+  },
+  {
+    "id": "guest_tracking_hi",
+    "language": "hi",
+    "query": "गेस्ट यूज़र के रूप में डॉकेट नंबर या मोबाइल नंबर से शिकायत की स्थिति कैसे देखें?",
+    "relevant_pages": [
+      11,
+      12
+    ],
+    "evidence": "NIDAAN manual pages 11–12: guest complaint tracking."
+  },
+  {
+    "id": "registration_otp_en",
+    "language": "en",
+    "query": "What information is needed to register a citizen account with mobile OTP?",
+    "relevant_pages": [
+      5,
+      6
+    ],
+    "evidence": "NIDAAN manual pages 5–6: citizen and guest registration."
+  },
+  {
+    "id": "complaint_location_en",
+    "language": "en",
+    "query": "Which location details are required when filing a municipal complaint?",
+    "relevant_pages": [
+      8
+    ],
+    "evidence": "NIDAAN manual page 8: complaint location information."
+  },
+  {
+    "id": "logged_in_tracking_en",
+    "language": "en",
+    "query": "After logging in, where can citizens see their registered complaints and status?",
+    "relevant_pages": [
+      12,
+      13
+    ],
+    "evidence": "NIDAAN manual pages 12–13: tracking after login and complaint details."
+  },
+  {
+    "id": "feedback_hi",
+    "language": "hi",
+    "query": "समस्या का समाधान होने के बाद नागरिक फीडबैक कैसे दे सकते हैं?",
+    "relevant_pages": [
+      13,
+      14,
+      15
+    ],
+    "evidence": "NIDAAN manual pages 13–15: feedback after resolution."
+  }
+]

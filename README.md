@@ -22,15 +22,14 @@ CivicTrack aims to bridge this information-access gap through conversational AI 
 
 - Defined the system architecture, RAG workflow, and initial database design.
 - Created an official data-source registry with verification requirements.
-- Implemented PDF text extraction with page-level metadata and language detection.
-- Implemented Hindi/English/mixed-language detection and Unicode text normalization.
-- Implemented structure-aware, token-limited document chunking and an integrated ingestion pipeline.
-- Added local JSON artifact persistence with SHA-256 source fingerprints and deterministic persisted chunk IDs.
-- Added a multilingual embedding service using **intfloat/multilingual-e5-small**.
-- Added persistent local Qdrant indexing and vector search with source, page, section, and language payload metadata.
-- Added unit tests and a NIDAAN indexing/retrieval smoke-test runner.
+- Implemented PDF text extraction, language detection, Unicode normalization, and structure-aware chunking.
+- Added an integrated ingestion pipeline and local JSON artifact persistence with SHA-256 source fingerprints.
+- Added multilingual E5 embedding generation and persistent local Qdrant vector indexing.
+- Added Unicode-aware BM25 keyword retrieval and Reciprocal Rank Fusion (RRF).
+- Added multilingual cross-encoder reranking over fused candidates.
+- Added an initial bilingual, page-labelled NIDAAN retrieval evaluation set.
 
-The current implementation covers document ingestion, processed-artifact storage, embedding generation, and local vector indexing. Hybrid keyword retrieval, reranking, answer generation, API services, and the user interface remain future implementation stages.
+The current implementation covers ingestion, persistence, dense and lexical retrieval, RRF fusion, reranking, and a pilot retrieval evaluation runner. Grounded answer generation, API services, user interface, and production evaluation remain future stages.
 
 ## Proposed Technology Stack
 
@@ -40,9 +39,10 @@ The current implementation covers document ingestion, processed-artifact storage
 | Backend | Python, FastAPI |
 | LLM | Google Gemini |
 | Embeddings | Sentence Transformers, multilingual E5 |
+| Reranking | Sentence Transformers CrossEncoder |
 | Vector Database | Qdrant |
-| Keyword Retrieval | BM25 |
-| Reranking | Cross-Encoder |
+| Keyword Retrieval | rank-bm25 |
+| Fusion | Reciprocal Rank Fusion |
 | Document Processing | PyMuPDF |
 | Structured Database | PostgreSQL |
 | Testing | unittest / pytest |
@@ -63,8 +63,8 @@ See [the source registry](docs/data-sources/source-registry.md) for source scope
 - [x] Stage 2: Repository setup and system architecture.
 - [x] Stage 3: Initial source registry, document ingestion, and processed-document storage.
 - [x] Stage 4: Multilingual embedding generation and local Qdrant vector indexing.
-- [ ] Stage 5: Hybrid retrieval, reranking, and civic intelligence.
-- [ ] Stage 6: Backend API development.
+- [x] Stage 5: BM25 hybrid retrieval, RRF fusion, cross-encoder reranking, and pilot evaluation.
+- [ ] Stage 6: Grounded answer orchestration and backend API development.
 - [ ] Stage 7: Frontend development.
 - [ ] Stage 8: Testing and evaluation.
 - [ ] Stage 9: Deployment and final documentation.
@@ -77,7 +77,7 @@ Complaint drafts created by CivicTrack are preparation assistance only. Complain
 
 ## Current Project Status
 
-The project has a working document ingestion and local vector-indexing foundation. The next priority is hybrid retrieval evaluation and grounded response orchestration.
+CivicTrack has a local bilingual retrieval foundation combining semantic and keyword search with an optional multilingual reranker. The next priority is grounded answer orchestration with source/page citations and an API boundary.
 
 ## Vision
 
