@@ -14,7 +14,10 @@ from src.civictrack.embeddings.service import EmbeddingService
 from src.civictrack.generation.answer import GroundedAnswerGenerator
 from src.civictrack.generation.gemini import GeminiProvider
 from src.civictrack.generation.service import CivicTrackQAService
-from src.civictrack.ingestion.storage import DocumentStorage
+from src.civictrack.ingestion.storage import (
+    DocumentStorage,
+    DocumentStorageError,
+)
 from src.civictrack.retrieval.bm25 import BM25Retriever
 from src.civictrack.retrieval.hybrid import HybridRetriever
 from src.civictrack.vectorstore.qdrant_store import QdrantVectorStore
@@ -158,7 +161,7 @@ def load_processed_artifact(config: RuntimeConfig) -> dict[str, Any]:
             config.document_id,
             source_hash,
         )
-    except (OSError, ValueError, TypeError) as exc:
+    except Exception as exc:
         raise RuntimeConfigurationError(
             "The processed NIDAAN artifact could not be validated."
         ) from exc
